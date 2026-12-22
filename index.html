@@ -38,6 +38,9 @@ button[type=reset]{margin-top:8px}
   @page{margin:0}
 }
 </style>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icone-192.png">
+<meta name="theme-color" content="#cb1f25">
 </head>
 <body>
 <form id="ficha">
@@ -118,5 +121,6 @@ $('ficha').onsubmit = async e => {
   window.print();
 };
 </script>
+<script src="app.js"></script>
 </body>
 </html>
