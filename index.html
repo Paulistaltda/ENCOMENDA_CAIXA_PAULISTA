@@ -21,8 +21,9 @@ button{margin-top:18px;cursor:pointer;font-weight:bold}
 button[type=submit]{background:var(--acao);color:#fff;border-color:var(--acao)}
 button[type=reset]{margin-top:8px}
 
-#cupom{position:absolute;left:-9999px;top:0;width:80mm;color:#000;background:#fff;font:12pt Arial,sans-serif}
-.via{width:80mm;padding:2mm 5mm 6mm}
+#cupom{position:absolute;left:-9999px;top:0;width:72mm;color:#000;background:#fff;font:12pt Arial,sans-serif}
+.via{width:72mm;padding:2mm 2mm 6mm}
+.corte{width:72mm;border-top:2px dashed #000;margin:2mm 0 6mm;padding-top:1mm;text-align:center;font-size:9pt}
 .via h2{margin:0;font-size:14pt;text-align:center}
 .tipo{margin:2mm 0;padding:1mm 0;border-top:2px solid #000;border-bottom:2px solid #000;text-align:center;font-weight:bold}
 .via p{margin:1.2mm 0;overflow-wrap:anywhere}
@@ -34,11 +35,9 @@ button[type=reset]{margin-top:8px}
   body{padding:0;margin:0;background:#fff}
   form{display:none}
   #cupom{position:static}
-  .via{break-after:page}
-  .via:last-child{break-after:auto}
+  @page{margin:0}
 }
 </style>
-<style id="pagina"></style>
 </head>
 <body>
 <form id="ficha">
@@ -111,14 +110,11 @@ $('ficha').onsubmit = async e => {
     linha(via, 'Emitido em ' + emitido);
     if (tipo !== 'VIA DA PRODUÇÃO') linha(via, 'Assinatura do cliente', 'assina');
     cupom.appendChild(via);
+    if (tipo !== 'VIA DO OPERADOR') linha(cupom, 'corte aqui', 'corte', 'div');
   }
 
-  await Promise.all([...cupom.querySelectorAll('img')].map(i => i.decode()));
+  await Promise.all([...cupom.querySelectorAll('img')].map(i => i.decode().catch(() => {})));
 
-  // Ajusta o comprimento do papel ao tamanho da maior via
-  const maior = Math.max(...[...cupom.children].map(v => v.offsetHeight));
-  const mm = Math.max(90, Math.ceil(maior * 25.4 / 96) + 3);
-  $('pagina').textContent = '@page{size:80mm ' + mm + 'mm;margin:0}';
   window.print();
 };
 </script>
